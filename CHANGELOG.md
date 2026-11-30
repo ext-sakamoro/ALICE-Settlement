@@ -5,6 +5,9 @@ All notable changes to ALICE-Settlement will be documented in this file.
 ## [Unreleased]
 
 ### Security
+- 依存: alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を解決から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定)
+
+### Security
 - CI: `security-audit.yml` を追加 毎回新しい解決で `cargo audit` と `cargo deny --all-features check all` を走らせ、解決と deny の graph がこの crate を含むこと (0 件は失敗) を検査する ignore する勧告は無い 週次は月曜 02:11 UTC
 - `deny.toml` を追加: alice-settlement の AGPL 側を crate 単位の exception で許可、alice-sign の git source を許可
 
