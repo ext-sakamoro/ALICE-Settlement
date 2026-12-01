@@ -268,7 +268,7 @@ mod tests {
 
     #[test]
     fn signed_event_verifies() {
-        let kp = KeyPair::from_seed([1u8; 32]);
+        let kp = KeyPair::from_seed(&[1u8; 32]);
         let mut e = ev(0, SettlementEventKind::TradeBooked, "T-1");
         e.sign(&kp);
         assert!(e.verify_signature());
@@ -276,7 +276,7 @@ mod tests {
 
     #[test]
     fn tampering_signed_event_breaks_signature() {
-        let kp = KeyPair::from_seed([1u8; 32]);
+        let kp = KeyPair::from_seed(&[1u8; 32]);
         let mut e = ev(0, SettlementEventKind::TradeBooked, "T-1");
         e.sign(&kp);
         e.notional_micros = 42;
